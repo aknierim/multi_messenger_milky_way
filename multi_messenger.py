@@ -33,8 +33,8 @@ DATA = {
         "data/DIRBE_1_256.fits",
     ],
     "WHAM, VTSS and SHASSA": "data/Halpha_fwhm06_1024.fits",
-    "GAIA": "data/1567215018536-ESA_Gaia_DR2_AllSky_Brightness_Colour_Cartesian_4000x2000.png",
-    "Rosat": "data/RASS_SXRB_R5.fits",
+    "Gaia": "data/1567215018536-ESA_Gaia_DR2_AllSky_Brightness_Colour_Cartesian_4000x2000.png",
+    "ROSAT": "data/RASS_SXRB_R5.fits",
     "Fermi": "preprocessed_data/lat_300mev_hpx.fits",
     "IceCube": "data/ic_2023_gal_neutrinos.csv",
 }
@@ -140,22 +140,22 @@ def plot_skymaps():
         get_map_view(DATA["WHAM, VTSS and SHASSA"]), norm=LogNorm(1, 1e3), **OPTS
     )
 
-    gaia_img = imread(DATA["GAIA"])
+    gaia_img = imread(DATA["Gaia"])
     axs[7].imshow(gaia_img[900:1100, :, :], aspect="auto")
-    axs[8].imshow(get_map_view(DATA["Rosat"]), norm=LogNorm(10, 2e3), **OPTS)
+    axs[8].imshow(get_map_view(DATA["ROSAT"]), norm=LogNorm(10, 2e3), **OPTS)
     axs[9].imshow(get_map_view(DATA["Fermi"]), norm=LogNorm(50, 5e3), **OPTS)
     axs[10].imshow(get_map_view(DATA["IceCube"], icecube=True), **OPTS)
 
     title = [
         "Haslam et al. (408 MHz)",
-        "LAB HI Survey (Atomic Hydrogen, 21cm)",
+        "LAB HI Survey (Atomic Hydrogen, 21 cm)",
         "Effelsberg/Parkes (2.4-2.7 GHz)",
         "Dame et al. (Molecular Hydrogen)",
         "IRIS (100, 60, 12 Microns IR)",
         "DIRBE (3.5, 2.5, 1.25 Microns NIR)",
         "WHAM, VTSS and SHASSA (H-Alpha)",
-        "GAIA (Optical)",
-        "Rosat (X-ray)",
+        "Gaia (Optical)",
+        "ROSAT (X-ray)",
         "Fermi (Gamma)",
         "IceCube 2023 (Neutrinos)",
     ]
@@ -184,8 +184,8 @@ def plot_skymaps():
         ax.tick_params(labelright=True, right=True, top=True)
         if TICKS:
             ax.set(
-                xticks=(lon) if not ttl == "GAIA (Optical)" else (gaia_lon),
-                yticks=(lat) if not ttl == "GAIA (Optical)" else (gaia_lat),
+                xticks=(lon) if not ttl == "Gaia (Optical)" else (gaia_lon),
+                yticks=(lat) if not ttl == "Gaia (Optical)" else (gaia_lat),
                 xticklabels=[
                     "180°",
                     "150°",
